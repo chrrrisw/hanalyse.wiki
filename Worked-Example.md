@@ -39,7 +39,17 @@ role, and a comment.
 We'll assume these first eight bytes are some sort of signature for the file type, so
 here's the details I've filled in.
 
-![Completed tag dialog.](signature_tag.png)
+![Signature tag dialog.](signature_tag.png)
+
+More usefully, I've also looked at a number of music database files and found that the
+next two bytes:
+
+    07 00
+
+Seem to encode the number of MP3 files found on the USB key (in little endian format).
+So let's tag that as well.
+
+![Number of titles tag dialog.](number_of_titles_tag.png)
 
 ### Navigating
 Using the *Master*, we can select some data that we suspect might be an absolute or relative
