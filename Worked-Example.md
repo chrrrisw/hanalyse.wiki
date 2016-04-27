@@ -3,12 +3,12 @@ Here's a worked example using a music database file.
 I have a USB key drive with seven MP3 files on it. They are categorised into two genres,
 four performers and four albums.
 
-Let's open the database file:
+Let's open the database file (using File -> Open) and show the result:
 
 ![Hanalyse with a file open, showing two hex panes.](file_open.png)
 
 There are two hex panes displayed, we'll refer to the one on the left as the *Master* and
-the one on the right as the *Slave*.
+the one on the right as the *Slave*. They both show the contents of the same open file.
 
 Hanalyse currently has the following features:
 
@@ -21,4 +21,17 @@ From the *Slave*:
 
 Lets go through these.
 
+### Tagging
+
+### Navigating
+Using the *Master*, we can select some data that we suspect might be an absolute or relative
+offset to another part of the file, and show that part of the file in the *Slave*.
+
+To do this, simply use one of the following in the *Master* context menu:
+* Show absolute offset, or
+* Show relative offset
+
+And then select either:
+* Little endian, or
+* Big endian
 
