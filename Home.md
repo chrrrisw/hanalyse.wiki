@@ -1,3 +1,3 @@
 Welcome to the hanalyse wiki!
 
-See the WorkedExample.
+See the [[Worked Example]]
