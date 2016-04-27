@@ -5,14 +5,14 @@ four performers and four albums.
 
 Let's open the database file:
 
-Picture here.
+![Hanalyse with a file open, showing two hex panes.](file_open.png)
 
 There are two hex panes displayed, we'll refer to the one on the left as the *Master* and
 the one on the right as the *Slave*.
 
 Hanalyse currently has the following features:
 
-    - Tagging regions within the file
-    - Navigating
+* Tagging regions within the file
+* Navigating
 
 Done.
