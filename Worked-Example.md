@@ -51,18 +51,42 @@ So let's tag that as well:
 
 ![Number of titles tag dialog.](number_of_titles_tag.png)
 
-By varying the number of MP3 files (and therefore the number of performers, albums and
+By varying the number of MP3 files (and therefore the number of genres, performers, albums and
 playlists), I've also worked out that some of the following little endian short integers
-encode these values as well. So here they are:
+encode these values as well (actually, they encode them +1, as there is always an *empty*
+entry to cater for files that don't have ID3 tags). So here they are:
 
 ![Hanalyse showing tags.](counts_tags.png)
 
 You'll note that the tagged parts of the file are shown using highlighting, and that the
-tags we've entered are shown in a table down the side.
+tags we've entered are shown in a table down the side. If we select a tagged area in *Master*,
+the corresponding tag in the table is selected, and vice versa.
+
+### Finding
+Finding and Navigating are two opposites of the same coin. Finding operates from *Slave*
+to *Master*, and Navigating operates from *Master* to *Slave*. We'll go through Finding first,
+as that's a more obvious operation.
+
+If we scroll down on the *Slave*, we'll notice a bunch of strings that seem to encode the
+title information for each MP3 file on the USB key. If we select the first character of the
+first string, we can bring up the context menu and select "Find Offset".
+
+This will search the file for a reference to that file offset. Using "Find again" will find
+the next reference. As you can see in the following image, the offset to the string is 0x0280
+and a reference to that offset is found at 0x0044 - so we'll tag it as pointing to the
+start of the titles.
+
+Following the list of titles (at 0x0464) is another list that seems to be a list of directories
+(in FAT 8.3 format), so we'll look for a reference to that also - it appears at 0x0048.
+
+Now that we have two references to two tables, one after another (at 0x0044 and 0x0048), we'll
+move on to navigating.
 
 ### Navigating
 Using the *Master*, we can select some data that we suspect might be an absolute or relative
 offset to another part of the file, and show that part of the file in the *Slave*.
+
+Given that 0x0044 and 0x0048 are references, let's give 0x004c a try
 
 To do this, simply use one of the following in the *Master* context menu:
 * Show absolute offset, or
@@ -71,4 +95,13 @@ To do this, simply use one of the following in the *Master* context menu:
 And then select either:
 * Little endian, or
 * Big endian
+
+Since everything has been little-endian so far, lets select the data from 0x004c to 0x004f
+and use the context menu to select 'Show absolute offset -> Little endian'. The *Slave*
+has now highlighted the data at 0x04a0. Nocely, this seems to be the start of a list of
+MP3 file names (in FAT 8.3 format).
+
+Let's tag all this good work:
+
+And now let's save (using File -> Save Tags) so we can pick up after we've had a good lie down.
 
