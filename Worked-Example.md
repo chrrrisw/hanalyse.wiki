@@ -98,7 +98,7 @@ And then select either:
 
 Since everything has been little-endian so far, lets select the data from 0x004c to 0x004f
 and use the context menu to select 'Show absolute offset -> Little endian'. The *Slave*
-has now highlighted the data at 0x04a0. Nocely, this seems to be the start of a list of
+has now highlighted the data at 0x04a0. Nicely, this seems to be the start of a list of
 MP3 file names (in FAT 8.3 format).
 
 Let's tag all this good work:
