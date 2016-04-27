@@ -1,7 +1,7 @@
 Here's a worked example using a music database file.
 
 I have a USB key drive with seven MP3 files on it. They are categorised into two genres,
-four performers and four albums.
+four performers, four albums and three playlists.
 
 Let's open the database file (using File -> Open) and show the result:
 
@@ -47,9 +47,18 @@ next two bytes:
     07 00
 
 Seem to encode the number of MP3 files found on the USB key (in little endian format).
-So let's tag that as well.
+So let's tag that as well:
 
 ![Number of titles tag dialog.](number_of_titles_tag.png)
+
+By varying the number of MP3 files (and therefore the number of performers, albums and
+playlists), I've also worked out that some of the following little endian short integers
+encode these values as well. So here they are:
+
+![Hanalyse showing tags.](counts_tags.png)
+
+You'll note that the tagged parts of the file are shown using highlighting, and that the
+tags we've entered are shown in a table down the side.
 
 ### Navigating
 Using the *Master*, we can select some data that we suspect might be an absolute or relative
