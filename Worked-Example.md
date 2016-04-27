@@ -14,7 +14,7 @@ Hanalyse currently has the following features:
 
 From the *Master*:
 * Tagging regions within the file
-* Navigating to an absolute offset (shown in *Slave*)
+* Navigating to an absolute or relative offset (shown in *Slave*)
 
 From the *Slave*:
 * Finding an offset (shown in *Master*)
@@ -22,6 +22,24 @@ From the *Slave*:
 Lets go through these.
 
 ### Tagging
+Tagging allows you to annotate the binary file with metadata.
+
+I know, for instance, that every music database file I've looked at starts with:
+
+    4B 57 44 42 00 01 03 01
+
+So let's select those first eight bytes in the *Master*, right click to bring up the
+context menu and select 'Tag'.
+
+![Tag dialog.](empty_tag.png)
+
+This brings up a dialog, that allows us to enter a name for the tag, a tag type, a tag
+role, and a comment.
+
+We'll assume these first eight bytes are some sort of signature for the file type, so
+here's the details I've filled in.
+
+![Completed tag dialog.](signature_tag.png)
 
 ### Navigating
 Using the *Master*, we can select some data that we suspect might be an absolute or relative
