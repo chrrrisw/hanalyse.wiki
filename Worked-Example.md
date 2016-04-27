@@ -12,7 +12,13 @@ the one on the right as the *Slave*.
 
 Hanalyse currently has the following features:
 
+From the *Master*:
 * Tagging regions within the file
-* Navigating
+* Navigating to an absolute offset (shown in *Slave*)
 
-Done.
+From the *Slave*:
+* Finding an offset (shown in *Master*)
+
+Lets go through these.
+
+
