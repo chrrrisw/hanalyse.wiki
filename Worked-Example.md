@@ -5,7 +5,7 @@ four performers, four albums and three playlists.
 
 Let's open the database file (using File -> Open) and show the result:
 
-![Hanalyse with a file open, showing two hex panes.](file_open.png)
+![Hanalyse with a file open, showing two hex panes and tag table.](file_open.png)
 
 There are two hex panes displayed, we'll refer to the one on the left as the *Master* and
 the one on the right as the *Slave*. They both show the contents of the same open file.
@@ -31,7 +31,7 @@ I know, for instance, that every music database file I've looked at starts with:
 So let's select those first eight bytes in the *Master*, right click to bring up the
 context menu and select 'Tag'.
 
-![Tag dialog.](empty_tag.png)
+![Tag dialog without data.](empty_tag.png)
 
 This brings up a dialog, that allows us to enter a name for the tag, a tag type, a tag
 role, and a comment.
@@ -39,7 +39,7 @@ role, and a comment.
 We'll assume these first eight bytes are some sort of signature for the file type, so
 here's the details I've filled in.
 
-![Signature tag dialog.](signature_tag.png)
+![Tag dialog with signature data entered.](signature_tag.png)
 
 More usefully, I've also looked at a number of music database files and found that the
 next two bytes:
@@ -49,7 +49,7 @@ next two bytes:
 Seem to encode the number of MP3 files found on the USB key (in little endian format).
 So let's tag that as well:
 
-![Number of titles tag dialog.](number_of_titles_tag.png)
+![Tag dialog with number of titles data entered.](number_of_titles_tag.png)
 
 By varying the number of MP3 files (and therefore the number of genres, performers, albums and
 playlists), I've also worked out that some of the following little endian short integers
@@ -71,13 +71,19 @@ If we scroll down on the *Slave*, we'll notice a bunch of strings that seem to e
 title information for each MP3 file on the USB key. If we select the first character of the
 first string, we can bring up the context menu and select "Find Offset".
 
+![Hanalyse showing title strings and find offset menu item.](find_title_offset.png)
+
 This will search the file for a reference to that file offset. Using "Find again" will find
 the next reference. As you can see in the following image, the offset to the string is 0x0280
 and a reference to that offset is found at 0x0044 - so we'll tag it as pointing to the
 start of the titles.
 
+![Hanalyse showing found title reference.](found_title_ref.png)
+
 Following the list of titles (at 0x0464) is another list that seems to be a list of directories
 (in FAT 8.3 format), so we'll look for a reference to that also - it appears at 0x0048.
+
+![Hanalyse showing tagged title reference and highlighted directory reference.](found_directory_ref.png)
 
 Now that we have two references to two tables, one after another (at 0x0044 and 0x0048), we'll
 move on to navigating.
@@ -101,7 +107,12 @@ and use the context menu to select 'Show absolute offset -> Little endian'. The 
 has now highlighted the data at 0x04a0. Nicely, this seems to be the start of a list of
 MP3 file names (in FAT 8.3 format).
 
+![Hanalyse showing context menu and shown offset in slave.](shown_filename_offset.png)
+
 Let's tag all this good work:
 
-And now let's save (using File -> Save Tags) so we can pick up after we've had a good lie down.
+![Hanalyse showing the tags we've entered.](all_tags.png)
 
+And now let's save (using File -> Save Tags) so we can pick it up again after we've had a good lie down.
+
+![Detail of file menu.](file_menu.png)
